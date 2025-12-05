@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atelier en ligne</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #1a1a1a;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 20px;
+      text-align: center;
+    }
+    .info-date {
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+    p {
+      margin-bottom: 15px;
+    }
+    form input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      box-sizing: border-box;
+      border: none;
+      border-radius: 4px;
+    }
+    form button {
+      width: 100%;
+      padding: 12px;
+      background-color: #ff6600; /* bouton orange */
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    form button:hover {
+      background-color: #e65c00; /* orange plus foncé au hover */
+    }
+    #thankyou_message {
+      display: none;
+      color: #28a745;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+    .places, .warning {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    .footer {
+      font-size: 12px;
+      margin-top: 20px;
+      opacity: 0.8;
+    }
+    .mentions-rgpd {
+      font-size: 11px;
+      line-height: 1.4;
+      color: #ddd;
+      margin-top: 15px;
+      text-align: center;
+      opacity: 0.8;
+    }
+    .mentions-rgpd a {
+      color: #fff;
+      text-decoration: underline;
+    }
+    label {
+      display: block;
+      text-align: left;
+      font-size: 12px;
+      margin-top: 10px;
+    }
+    input::placeholder {
+      color: #999;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <p class="info-date">📅 CONFÉRENCE EN LIGNE OFFERTE<br>
+   
+    <h1> 15 Décembre 2025 (19H)</h1>
+    <p>Renseignez vos informations 👇</p>
+    <form id="registrationForm"
+          action="https://docs.google.com/forms/d/e/1FAIpQLSeJGTeDAm1QNxX20o3N0N8QS-DrZPcqA5IRSXjnmBgou8iTGg/formResponse"
+          method="POST" target="hidden_iframe"
+          onsubmit="submitted=true;">
+      <label for="name">PRÉNOM, NOM</label>
+      <input type="text" id="name" name="entry.996730917" placeholder="PRÉNOM, NOM" required>
+      <label for="email">EMAIL</label>
+      <input type="email" id="email" name="entry.1953315923" placeholder="EMAIL" required>
+      <label for="phone">NUMÉRO (POUR RAPPEL SMS...)</label>
+      <input type="tel" id="phone" name="entry.1968096401" placeholder="NUMÉRO" required>
+      <button type="submit">Je m’inscris gratuitement</button>
+    </form>
+    <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"
+            onload="if(submitted){document.getElementById('registrationForm').style.display='none';document.getElementById('thankyou_message').style.display='block';}">
+    </iframe>
+    <div id="thankyou_message">
+      Merci pour votre inscription ! ✅
+    </div>
+    <div class="places">50 PLACES DISPONIBLES</div>
+    <div class="warning">Presque complet…</div>
+    <p class="footer">🔒 Nous luttons contre les SPAMS. Vos informations sont protégées.</p>
+
+    <!-- MENTIONS LÉGALES / RGPD -->
+    <div class="mentions-rgpd">
+      Responsable du traitement : <strong>Françoise Mouton / FM Immobilier & Patrimoine</strong>.<br>
+      Vos données sont collectées pour l'inscription au webinaire, l'envoi des informations liées à l'événement 
+      ainsi que des rappels éventuels par email ou SMS.<br>
+      Conformément au RGPD, vous pouvez exercer vos droits d’accès, rectification, opposition et suppression 
+      en écrivant à : <strong><a href="mailto:fmouton63@gmail.com">fmouton63@gmail.com</a></strong>.<br>
+      Pour en savoir plus, consultez notre 
+      <a href="https://fmimmo13.fr/mentions-legales-et-reglement-general-sur-la-protection-des-donnees/" target="_blank">politique de confidentialité & mentions légales</a>.
+    </div>
+  </div>
+
+  <script>
+    var submitted = false;
+  </script>
+</body>
+</html>
